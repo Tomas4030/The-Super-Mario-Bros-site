@@ -1,0 +1,433 @@
+.tickets__banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(380px, 40vw, 520px);
+  padding: clamp(32px, 6vw, 80px);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 28px;
+}
+
+.tickets__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 75%;
+  transform: scale(1.02);
+  transition: transform 2s var(--ease);
+}
+
+.tickets__banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(95deg, rgba(10, 12, 16, 0.96) 0%, rgba(10, 12, 16, 0.82) 42%, rgba(10, 12, 16, 0.2) 100%);
+}
+
+.tickets__banner:hover .tickets__bg {
+  transform: scale(1.06);
+}
+
+.tickets__content {
+  max-width: 560px;
+}
+
+.tickets__content .btn {
+  margin-top: 32px;
+}
+
+@media (max-width: 700px) {
+  .tickets__banner {
+    align-items: end;
+  }
+
+  .tickets__banner::before {
+    background: linear-gradient(180deg, rgba(10, 12, 16, 0.5) 0%, rgba(10, 12, 16, 0.95) 65%);
+  }
+}
+
+/* ---------- Modal de bilhetes (simulação) ---------- */
+.modal {
+  width: min(600px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.modal__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 16px 16px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.modal__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.modal__title .icon {
+  color: var(--red-text);
+}
+
+.booking {
+  padding: 24px 28px 28px;
+}
+
+.booking > * + * {
+  margin-top: 24px;
+}
+
+.booking__demo {
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 193, 43, 0.28);
+  border-radius: 10px;
+  background: rgba(255, 193, 43, 0.08);
+  color: #FFD978;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.booking__group {
+  min-width: 0;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking__group legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.booking__group legend + * {
+  clear: both;
+}
+
+.booking__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.booking__options--days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+}
+
+.booking__options--days .option span {
+  padding-inline: 4px;
+}
+
+.option {
+  position: relative;
+  display: block;
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.option small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.option:hover input:not(:disabled):not(:checked) + span {
+  border-color: var(--text-muted);
+}
+
+.option input:checked + span {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow: 0 8px 20px -8px rgba(197, 18, 18, 0.85);
+  color: #fff;
+}
+
+.option input:focus-visible + span {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.option input:disabled {
+  cursor: not-allowed;
+}
+
+.option input:disabled + span {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.ticket-type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ticket-type__info {
+  display: grid;
+}
+
+.ticket-type__info label {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ticket-type__info label small {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.ticket-type__info span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+}
+
+.stepper__button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  transition: background-color 0.2s;
+}
+
+.stepper__button:hover:not([aria-disabled="true"]) {
+  background: rgba(237, 241, 247, 0.12);
+}
+
+.stepper__button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.stepper__input {
+  width: 40px;
+  border: 0;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.stepper__input::-webkit-inner-spin-button,
+.stepper__input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.booking__hint {
+  margin-top: 10px;
+  color: var(--text-subtle);
+  font-size: 13px;
+}
+
+.booking__error {
+  color: var(--red-text);
+  font-weight: 600;
+}
+
+.booking > .booking__error:empty {
+  margin-top: 0;
+}
+
+.booking__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.booking__total {
+  display: grid;
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.booking__total strong {
+  color: var(--text);
+  font-size: 28px;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+/* ---------- Bilhete de confirmação ---------- */
+.booking-success {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 28px;
+  text-align: center;
+}
+
+.booking-success[hidden] {
+  display: none;
+}
+
+.ticket-stub {
+  position: relative;
+  width: 100%;
+  padding: 28px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--red), #8E0C0C);
+  box-shadow: 0 30px 60px -30px rgba(197, 18, 18, 0.9);
+  text-align: left;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+}
+
+.ticket-stub::before {
+  left: -12px;
+}
+
+.ticket-stub::after {
+  right: -12px;
+}
+
+.ticket-stub__eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+.ticket-stub__title {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.ticket-stub__title:focus {
+  outline: none;
+}
+
+.ticket-stub__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.35);
+}
+
+.ticket-stub__details dt {
+  font-size: 12px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.ticket-stub__details dd {
+  font-weight: 600;
+}
+
+.ticket-stub__code {
+  margin-top: 18px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ticket-stub__code strong {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 24px;
+  letter-spacing: 4px;
+}
+
+@media (max-width: 480px) {
+  .booking,
+  .booking-success {
+    padding: 20px;
+  }
+
+  .modal__header {
+    padding-left: 20px;
+  }
+
+  .booking__footer .btn {
+    width: 100%;
+  }
+}
