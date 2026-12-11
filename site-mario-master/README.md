@@ -1,18 +1,9 @@
-# Super Mario Bros. — Fan experience
+# Super Mario Bros. — Cinematic fan site
 
-Static fan project based on the original HTML/CSS tutorial. The homepage retains the original movie logo, background video and Mario/Luigi image and adds six chapters: story, characters, worlds, power-ups, wallpapers and trailer.
+Static website, deploy the folder `site-mario-master` with no build step. Run locally with `python -m http.server 8000 --directory site-mario-master`.
 
-## Run locally
-From the repository root, run `python -m http.server 8000 --directory site-mario-master`, then open http://localhost:8000. No npm, build or external animation library is required. Deploy `site-mario-master` as a static site; keep all relative asset paths intact.
+The original video-led opening has been restored in spirit, with a height-constrained desktop hero, simple navigation, distinct cast renders, real film scenes, interactive power-ups and trailer. No external JS or CSS dependencies. Styles and scripts use a new versioned filename to prevent old cache mixing.
 
-## Features
-- Responsive cinematic layout, scroll progress, parallax and scroll-triggered reveals.
-- Sticky chapter navigation, native keyboard controls and reduced-motion handling.
-- Character selector, collectible power-ups, three original downloadable SVG illustrations.
-- Background video pauses when out of view or when the tab is hidden.
-- Trailer opens the original YouTube link; no ticket purchase flow or external tracking was added.
+Media: original local hero assets, plus remote movie artwork documented in `MEDIA-SOURCES.md`. If you have permission to store the art, optionally run `python scripts/vendor-art.py` from this folder with Internet access, and commit the resulting images and HTML. The current deployed version uses verified external URLs. No fake vector conversion of 3D renders.
 
-## Manual verification
-Check the homepage at desktop and mobile widths; navigate every anchor; use Tab and arrow keys in the character selector; open/reset all four power-ups; download each wallpaper; toggle background video; test with reduced motion and with JavaScript disabled.
-
-Unofficial fan project, not affiliated with Nintendo or Illumination. Original movie assets remain subject to their respective rights holders.
+Check desktop (1366×768 and 1920×1080), mobile (390×844), short landscape, keyboard selection, power-up buttons, reduced motion and deployment under `/mario/`.
