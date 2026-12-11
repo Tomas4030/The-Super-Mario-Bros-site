@@ -12,8 +12,10 @@ The remote character renders are PNG images (not SVG), preserving the original 3
 - dk: https://www.mariowiki.com/images/thumb/8/8f/TSMBM_DK_poster_render.png/800px-TSMBM_DK_poster_render.png?0ef30=
 - portal: https://www.mariowiki.com/images/thumb/f/fb/Mario_falls_down_the_Warp_Pipe_-_TSMBM.png/800px-Mario_falls_down_the_Warp_Pipe_-_TSMBM.png?ebaf3=
 - kingdom: https://www.mariowiki.com/images/thumb/a/ae/MushroomKingdomLandscapeMovieTrailer.png/800px-MushroomKingdomLandscapeMovieTrailer.png?a013c=
-- kart: https://www.mariowiki.com/images/thumb/a/a0/MarioKartMovie.png/800px-MarioKartMovie.png?bd13a=
 - castle: https://www.mariowiki.com/images/thumb/4/46/Bowser%27s_Castle_TSMBM.png/800px-Bowser%27s_Castle_TSMBM.png?2a790=
 - mushroom: https://www.mariowiki.com/images/0/04/TSMBM_Super_Mushroom.png?a55f5=
 - star: https://www.mariowiki.com/images/a/a7/TSMBM_Star.png?73d2b=
 - flower: https://www.mariowiki.com/images/thumb/8/8f/TSMBM_Fire_Flower.png/586px-TSMBM_Fire_Flower.png?10d0e=
+
+- rainbow: https://www.mariowiki.com/images/thumb/f/f4/TSMBM_Rainbow_Road.png/800px-TSMBM_Rainbow_Road.png?547ec=
+- trailer: https://www.illuminationstudiosparis.com/wp-content/uploads/2022/08/Final-Trailer.png
