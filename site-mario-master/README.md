@@ -1,9 +1,38 @@
-# Super Mario Bros. — Cinematic fan site
+<h1 align="center">
+  Site do filme Mario Bros
+</h1>
 
-Static website, deploy the folder `site-mario-master` with no build step. Run locally with `python -m http.server 8000 --directory site-mario-master`.
+<p align="center">
+  <img src=".github/preview.png" width="100%" />
+</p>
 
-The original video-led opening has been restored in spirit, with a height-constrained desktop hero, simple navigation, distinct cast renders, real film scenes, interactive power-ups and trailer. No external JS or CSS dependencies. Styles and scripts use a new versioned filename to prevent old cache mixing.
+## 💻 Projeto
 
-Media: original local hero assets, plus remote movie artwork documented in `MEDIA-SOURCES.md`. If you have permission to store the art, optionally run `python scripts/vendor-art.py` from this folder with Internet access, and commit the resulting images and HTML. The current deployed version uses verified external URLs. No fake vector conversion of 3D renders.
+Este projeto é um tutorial que ensina a como criar o site do filme **Mario Bros** ao usar _HTML_ e _CSS_.
 
-Check desktop (1366×768 and 1920×1080), mobile (390×844), short landscape, keyboard selection, power-up buttons, reduced motion and deployment under `/mario/`.
+## 🚀 Tecnologias
+
+- HTML
+- CSS
+- [AOS Animate](https://michalsnik.github.io/aos/)
+
+## 📔 Conhecimentos abordados
+
+- [x] Uso semântico do HTML
+- [x] Carregamento de video no background
+- [x] Váriaveis do css no `:root`
+- [x] Animações com a biblioteca [AOS](https://michalsnik.github.io/aos/)
+- [x] Uso do CSS Flexbox
+- [x] Efeitos com a propriedade `transform` do css
+
+
+## 📝 Tema de casa
+
+- [ ] Criar responsividade
+- [ ] Adicionar efeito de hover nos botões
+
+## 📺 Tutorial no Youtube
+
+<a href="https://www.youtube.com/watch?v=6Ok-kUrBGp8" target="_blank">
+ <img src="https://img.youtube.com/vi/6Ok-kUrBGp8/maxresdefault.jpg" width="100%" height="auto" />
+</a>
