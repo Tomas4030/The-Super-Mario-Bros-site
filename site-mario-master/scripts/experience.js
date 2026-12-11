@@ -8,7 +8,28 @@
   const toggle = document.querySelector('.video-toggle');
   let userPaused = reduced.matches;
   let heroVisible = true;
+  const storySteps = document.querySelector('.story-steps');
+  const storyArt = document.querySelector('.story-art');
+  const storyNumber = document.querySelector('.story-big');
+  const steps = [...storySteps.querySelectorAll('article')];
+  let lastStory = -1;
   let frame = 0;
+  function paintStory() {
+    const rect = storySteps.getBoundingClientRect();
+    const marker = window.innerHeight * .55;
+    const value = Math.max(0, Math.min(1, (marker - rect.top) / Math.max(1, rect.height)));
+    storySteps.style.setProperty('--story-progress', String(value));
+    let closest = 0;
+    for (let i = 0; i < steps.length; i++) {
+      if (steps[i].getBoundingClientRect().top <= marker) closest = i;
+    }
+    if (closest !== lastStory) {
+      steps.forEach((step,i) => step.classList.toggle('is-current', i === closest));
+      storyNumber.textContent = String(closest + 1).padStart(2,'0');
+      lastStory = closest;
+    }
+    storyArt.style.setProperty('--story-drift', reduced.matches ? '0px' : ((value - .5) * 28) + 'px');
+  }
   function paint() {
     frame = 0;
     const max = root.scrollHeight - window.innerHeight;
@@ -17,6 +38,7 @@
     if (!reduced.matches && heroVisible && window.innerWidth > 760) {
       hero.style.setProperty('--parallax', Math.min(100, window.scrollY * .16) + 'px');
     } else hero.style.removeProperty('--parallax');
+    paintStory();
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
   window.addEventListener('scroll', schedule, { passive: true });
@@ -67,7 +89,8 @@
   if ('IntersectionObserver' in window) {
     const active = new Set();
     function current() {
-      const id = [...active].sort((a,b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top))[0]?.id;
+      const nearest = [...active].sort((a,b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top))[0];
+      const id = nearest && nearest.id;
       for (const link of links) {
         if (link.hash === '#' + id) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');
