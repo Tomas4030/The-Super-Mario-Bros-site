@@ -1,38 +1,18 @@
-<h1 align="center">
-  Site do filme Mario Bros
-</h1>
+# Super Mario Bros. — Fan experience
 
-<p align="center">
-  <img src=".github/preview.png" width="100%" />
-</p>
+Static fan project based on the original HTML/CSS tutorial. The homepage retains the original movie logo, background video and Mario/Luigi image and adds six chapters: story, characters, worlds, power-ups, wallpapers and trailer.
 
-## 💻 Projeto
+## Run locally
+From the repository root, run `python -m http.server 8000 --directory site-mario-master`, then open http://localhost:8000. No npm, build or external animation library is required. Deploy `site-mario-master` as a static site; keep all relative asset paths intact.
 
-Este projeto é um tutorial que ensina a como criar o site do filme **Mario Bros** ao usar _HTML_ e _CSS_.
+## Features
+- Responsive cinematic layout, scroll progress, parallax and scroll-triggered reveals.
+- Sticky chapter navigation, native keyboard controls and reduced-motion handling.
+- Character selector, collectible power-ups, three original downloadable SVG illustrations.
+- Background video pauses when out of view or when the tab is hidden.
+- Trailer opens the original YouTube link; no ticket purchase flow or external tracking was added.
 
-## 🚀 Tecnologias
+## Manual verification
+Check the homepage at desktop and mobile widths; navigate every anchor; use Tab and arrow keys in the character selector; open/reset all four power-ups; download each wallpaper; toggle background video; test with reduced motion and with JavaScript disabled.
 
-- HTML
-- CSS
-- [AOS Animate](https://michalsnik.github.io/aos/)
-
-## 📔 Conhecimentos abordados
-
-- [x] Uso semântico do HTML
-- [x] Carregamento de video no background
-- [x] Váriaveis do css no `:root`
-- [x] Animações com a biblioteca [AOS](https://michalsnik.github.io/aos/)
-- [x] Uso do CSS Flexbox
-- [x] Efeitos com a propriedade `transform` do css
-
-
-## 📝 Tema de casa
-
-- [ ] Criar responsividade
-- [ ] Adicionar efeito de hover nos botões
-
-## 📺 Tutorial no Youtube
-
-<a href="https://www.youtube.com/watch?v=6Ok-kUrBGp8" target="_blank">
- <img src="https://img.youtube.com/vi/6Ok-kUrBGp8/maxresdefault.jpg" width="100%" height="auto" />
-</a>
+Unofficial fan project, not affiliated with Nintendo or Illumination. Original movie assets remain subject to their respective rights holders.
