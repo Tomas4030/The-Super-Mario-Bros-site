@@ -1,48 +1,304 @@
-main{
-    flex: 1;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    width: 100%;
-    max-width: 1440px;
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
 }
 
-.main__info{
-    width: 100%;
-    max-width: 570px;
+.hero__inner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 40px;
+  padding-top: calc(var(--header-h) + 16px);
+  padding-bottom: 72px;
 }
 
-.main__info p{
-    font-size: 18px;
-    margin: 20px 0 28px;
+.hero__info {
+  flex: 1 1 480px;
+  max-width: 570px;
 }
 
-.main__info div{
-    display: flex;
-    column-gap: 32px;
+/* O logótipo e a imagem do Mario e Luigi são candidatos a LCP: animam só a posição.
+   Começar em opacity: 0 atrasava o LCP até ao fim do fade. */
+.hero__title {
+  animation: rise 0.8s var(--ease) both;
 }
 
-.main__info div a, .main__info div button{
-    width: 100%;
-    padding: 10px 0;
-    border-radius: 3px;
+.hero__title img {
+  width: 250px;
+  height: auto;
+}
 
-    font-size: 16px;
-    font-weight: 600;
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  animation: fade-up 0.8s var(--ease) 0.15s both;
+}
+
+.hero__meta li {
+  padding: 2px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(10, 12, 16, 0.35);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero__synopsis {
+  margin: 20px 0 28px;
+  font-size: 18px;
+  text-wrap: pretty;
+  animation: fade-up 0.8s var(--ease) 0.3s both;
+}
+
+.hero__actions {
+  display: flex;
+  column-gap: 32px;
+  animation: fade-up 0.8s var(--ease) 0.45s both;
+}
+
+.hero__actions .btn {
+  flex: 1;
+  padding-inline: 16px;
+}
+
+.hero__characters {
+  flex: 0 1 auto;
+  max-width: 47%;
+  animation: rise 1s var(--ease) 0.3s both;
+}
+
+.hero__characters img {
+  width: auto;
+  max-height: min(735px, calc(100svh - var(--header-h) - 96px));
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+  animation: float 6s ease-in-out 1.4s infinite;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(28px);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.hero__video-toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 28px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: rgba(10, 12, 16, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0.75;
+  transition: opacity 0.3s, background-color 0.3s;
+}
+
+.hero__video-toggle:hover {
+  background: rgba(10, 12, 16, 0.85);
+  opacity: 1;
+}
+
+.hero__video-toggle .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.hero__video-toggle .icon--play,
+.hero__video-toggle[aria-pressed="true"] .icon--pause {
+  display: none;
+}
+
+.hero__video-toggle[aria-pressed="true"] .icon--play {
+  display: block;
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  transition: color 0.3s;
+}
+
+.hero__scroll:hover {
+  color: var(--text);
+}
+
+.hero__scroll .icon {
+  width: 18px;
+  height: 18px;
+  animation: nudge 2s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Faixa de nomes ---------- */
+.marquee {
+  overflow: hidden;
+  padding-block: 22px;
+  border-block: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__track span {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-right: 40px;
+  color: transparent;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(237, 241, 247, 0.4);
+}
+
+.marquee__track span::after {
+  content: '✦';
+  color: var(--red);
+  font-size: 0.6em;
+  -webkit-text-stroke: 0;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1100px) {
+  .hero__synopsis {
+    font-size: 17px;
+  }
+
+  .hero__actions {
+    column-gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__inner {
+    flex-direction: column;
+    justify-content: center;
+    row-gap: 32px;
+    padding-top: calc(var(--header-h) + 32px);
+    padding-bottom: 64px;
     text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
+  }
 
-    transform: skew(-10deg);
+  .hero__info {
+    flex: none;
+    max-width: 600px;
+  }
+
+  .hero__title img {
+    width: clamp(180px, 50vw, 240px);
+    margin-inline: auto;
+  }
+
+  .hero__meta,
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__characters {
+    max-width: min(420px, 82vw);
+  }
+
+  .hero__characters img {
+    max-height: 52svh;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .hero__video-toggle {
+    bottom: 20px;
+  }
 }
 
-.main__info div a{
-    background: var(--red);
+@media (max-width: 520px) {
+  .hero__meta {
+    gap: 6px;
+  }
+
+  .hero__meta li {
+    padding-inline: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .hero__synopsis {
+    font-size: 16px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    row-gap: 14px;
+  }
 }
 
-.main__info div button{
-    background: transparent;
-    border: 1px solid var(--green);
+@media (max-height: 640px) and (min-width: 901px) {
+  .hero__scroll {
+    display: none;
+  }
 }
